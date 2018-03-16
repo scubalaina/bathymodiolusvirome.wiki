@@ -1,0 +1,8 @@
+Holaaaaa
+
+This is the bioinformatic workflow that was used to examine viral sequences from metagenomes of _Bathymodiolus_ mussels.
+
+1. Reads processing and assembly
+2. Detection of viruses
+3. Classification
+4. 
