@@ -34,5 +34,24 @@ Explained: Again, read the bbmap manual.
 
 `/fs/project/PAS1117/bioinformatic_tools/bbmap/bbduk.sh -Xmx1G threads=1 interleaved=true (means the paired reads are in a single file) overwrite=t in=stdin.fq (input file from the trimming and adapter removal is the input) fastawrap=10000 (lines in output fasta file will be 10000 characters long) out=3C_trimmed_interleaved_PAIRED.fq.gz (main output file, reads that do not contain the phix174 (aka they didn't match the phix174 spike) outm=3C_trimmed_qc_failed.fq.gz (reads that matched the phix174 spike) outs=3C_trimmed_SINGLETONS.fq.gz (reads that didn't match the phix174 spike but their mate read did) minlength=30 (minimum length of reads in base pairs) qtrim=rl (quality trim reads from the left and the right) maq=20 (minimum average quality, discards all reads with average quality below 20) maxns=0 (maximum number of servers) overwrite=t stats=3C_trimmed_qualTrimming.stats statscolumns=5 trimq=14 (trim quality minimum of 14) qtrim=rl (trim for quality from right and left)`
 
-`/fs/project/PAS1117/bioinformatic_tools/bbmap/bbmap.sh -Xmx48G threads=12 minid=0.95 maxindel=3 bwr=0.16 bw=12 quickmatch fast minhits=2 interleaved=true overwrite=t ref=/fs/project/PAS1117/bioinformatic_tools/hg19_main_mask_ribo_animal_allplant_allfungus.fa in=3C_trimmed_interleaved_PAIRED.fq.gz outm=3C_trimmed_interleaved_PAIRED_human.fq.gz outu=3C_trimmed_interleaved_PAIRED_clean.fq.gz nodisk`
+To remove human genome contamination, without removing conserved sequences across all life
+`/fs/project/PAS1117/bioinformatic_tools/bbmap/bbmap.sh -Xmx48G threads=12 minid=0.95 (minimum maxindel=3 bwr=0.16 bw=12 quickmatch fast minhits=2 interleaved=true overwrite=t ref=/fs/project/PAS1117/bioinformatic_tools/hg19_main_mask_ribo_animal_allplant_allfungus.fa in=3C_trimmed_interleaved_PAIRED.fq.gz outm=3C_trimmed_interleaved_PAIRED_human.fq.gz outu=3C_trimmed_interleaved_PAIRED_clean.fq.gz nodisk`
 `/fs/project/PAS1117/bioinformatic_tools/bbmap/bbmap.sh -Xmx48G threads=12 minid=0.95 maxindel=3 bwr=0.16 bw=12 quickmatch fast minhits=2 overwrite=t ref=/fs/project/PAS1117/bioinformatic_tools/hg19_main_mask_ribo_animal_allplant_allfungus.fa in=3C_trimmed_SINGLETONS.fq.gz outm=3C_trimmed_SINGLETONS_human.fq.gz outu=3C_trimmed_SINGLETONS_clean.fq.gz nodisk`
+
+**/fs/project/PAS1117/bioinformatic_tools/bbmap/bbmap.sh** the tool
+**-Xmx48G** the memory
+**threads=12** the number of threads
+**minid=0.95** minimum identity of match of read to reference sequences
+**maxindel=3** maximum number of insertions and deletions permitted between a match
+**bwr=0.16** bandwithratio - kinda means that the read must align at least 16%, great than 0 increases speed, but loses accuracy of alignment
+**bw=12** bandwith, similar concept as above
+**quickmatch** generates cigar strings during initial alignment before best site is known (improves speed, reduces accuracy)
+**fast** alters other settings of BBMap to improve the speed of the alignment, at the cost of the sensitivity 
+**minhits=2** read must have two hits to reference to be considered a match
+**interleaved=true** input reads are paired in a single file
+**overwrite=t** overwrite the "std.out" file **ref=/fs/project/PAS1117/bioinformatic_tools/hg19_main_mask_ribo_animal_allplant_allfungus.fa** the reference file of HG19 and its file path
+**in=3C_trimmed_interleaved_PAIRED.fq.gz** input file
+**outm=3C_trimmed_interleaved_PAIRED_human.fq.gz** output file that matched the HG19 sequences
+**outu=3C_trimmed_interleaved_PAIRED_clean.fq.gz** output file that had no matches to HG19 sequence - your decontaminated reads 😃 
+**nodisk** doesn't write index to disk, improves speed of alignment
+
