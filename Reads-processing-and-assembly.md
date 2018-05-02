@@ -61,6 +61,8 @@ The paired-end code...
 
 
 The singleton code...
+
+
 `/your/file/path/bbmap.sh -Xmx48G threads=12 minid=0.95 maxindel=3 bwr=0.16 bw=12 quickmatch fast minhits=2 overwrite=t ref=/file/path/to/custom/made/host_DNA_file.fa in=name_of_file_with_adaptors_trimmed_phix174_removed_passed_quaility_trim_HG19_removed_SINGLETON_reads.fq.gz outm=name_of_file_with_adaptors_trimmed_phix174_removed_passed_quaility_trim_HG19_removed_but_matched_hostDNA_SINGLETON_reads.fq.gz outu=name_of_file_with_adaptors_trimmed_phix174_removed_passed_quaility_trim_HG19_removed_hostDNA_removed_SINGLETON_reads.fq.gz nodisk`
 
 
