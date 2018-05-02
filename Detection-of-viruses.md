@@ -23,4 +23,4 @@ For downstream analyses, I keep viral sequences that are greater than 5kb. I als
 
 **Contig Annotation Tool** (CAT): A pipeline that robustly classifies a contig (or any sequence) based on the average taxonomic class of annotated genes on the sequence. Instructions for pipeline via GitHub are [here](https://github.com/dutilh/CAT).
 
-Crazy enough, there is a slim chance VirSorter and VirFinder may falsely detect a sequence as viral. To further ensure or verify a sequence is viral, I then apply CAT to the filtered sequences to see which encode mostly viral genes rather than cellular genes. I then keep those sequences that were are classified as viral for downstream analyses.
+Crazy enough, there is always chance, albeit slim, that VirSorter and VirFinder may falsely detect a sequence as viral. To further ensure or verify a sequence is viral, I then apply CAT to the filtered sequences to see which encode mostly viral genes rather than cellular genes. I then keep those sequences that were are classified as viral for downstream analyses.
