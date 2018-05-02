@@ -1,5 +1,3 @@
-### Processing reads and assembly
-
 Here are the main steps.
 1. Remove adaptors, PhiX174 spike
 2. Trim for quality
