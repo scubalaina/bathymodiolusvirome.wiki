@@ -6,7 +6,7 @@ This is the bioinformatic workflow that was used to examine viral sequences from
 
 [2. Detection of viruses](https://github.com/scubalaina/bathymodiolusvirome/wiki/2.-Detection-of-viruses)
 
-3. Classification
+[3. Classification](https://github.com/scubalaina/bathymodiolusvirome/wiki/3.-Classification)
 
 4. Annotation
 
